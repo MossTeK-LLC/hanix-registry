@@ -1,0 +1,65 @@
+{
+  description = "Pinned HaNix application registry fixtures";
+
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
+
+  outputs = { self, nixpkgs, ... }:
+    let
+      systems = [ "x86_64-linux" "aarch64-linux" ];
+      exampleApp = {
+        schemaVersion = 1;
+        appId = "example.app";
+        title = "HaNix example service";
+        description = "A minimal reference application for registry integration.";
+        upstreamVersion = "1.0.0";
+        flakeRevision = "fixture-1";
+        instanceId = "example";
+        contractVersion = 1;
+        systems = systems;
+        capabilities = { web = false; sso = false; storage = false; };
+        module = ./modules/example.nix;
+      };
+    in {
+      registryVersion = 1;
+      hanixContract = {
+        schemaVersion = 1;
+        supportedSystems = systems;
+      };
+      nixosModules.default = ./modules/example.nix;
+      nixosModules.nfsProvider = ./modules/nfs.nix;
+      nixosModules.postgresql = ./modules/postgresql.nix;
+      nixosModules.ingress = ./modules/ingress.nix;
+      hanixApps.example = exampleApp;
+      hanixApps.nfsProvider = {
+        schemaVersion = 1;
+        appId = "hanix.nfs-provider";
+        title = "HaNix NFS provider";
+        description = "Native NFSv4 provider backed by an administrator-declared dataset.";
+        upstreamVersion = "1.0.0";
+        flakeRevision = "fixture-1";
+        instanceId = "nfs-provider";
+        contractVersion = 1;
+        systems = systems;
+        capabilities = { web = false; sso = false; storage = true; };
+        module = ./modules/nfs.nix;
+      };
+      checks = nixpkgs.lib.genAttrs systems (system:
+        let pkgs = import nixpkgs { inherit system; };
+        in {
+          evaluates = pkgs.runCommand "hanix-example-app-evaluates" { } ''
+            test "${toString (builtins.length systems)}" = 2
+            test "${toString (builtins.length (builtins.attrNames self.hanixApps))}" = 2
+            test "${toString exampleApp.contractVersion}" = 1
+            test "${toString (nixpkgs.lib.length (nixpkgs.lib.unique exampleApp.systems))}" = 2
+            test -n "${exampleApp.title}"
+            test -n "${exampleApp.flakeRevision}"
+            test -e ${./modules/example.nix}
+            touch $out
+          '';
+          vm = pkgs.nixosTest (import ./tests/example.nix { inherit pkgs; });
+          nfsVm = pkgs.nixosTest (import ./tests/nfs.nix { inherit pkgs; registry = self; });
+          postgresqlVm = pkgs.nixosTest (import ./tests/postgresql.nix { inherit pkgs; registry = self; });
+          ingressVm = pkgs.nixosTest (import ./tests/ingress.nix { inherit pkgs; registry = self; });
+        });
+    };
+}
