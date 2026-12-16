@@ -2,8 +2,9 @@
   description = "Pinned HaNix application registry fixtures";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
+  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/830a186fcc86794d87ed784fc7c57cc89ae71d59";
 
-  outputs = { self, nixpkgs, ... }:
+  outputs = { self, nixpkgs, portal, ... }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       exampleApp = {
@@ -29,6 +30,7 @@
       nixosModules.nfsProvider = ./modules/nfs.nix;
       nixosModules.postgresql = ./modules/postgresql.nix;
       nixosModules.ingress = ./modules/ingress.nix;
+      nixosModules.portal = portal.nixosModules.default;
       hanixApps.example = exampleApp;
       hanixApps.nfsProvider = {
         schemaVersion = 1;
@@ -42,6 +44,23 @@
         systems = systems;
         capabilities = { web = false; sso = false; storage = true; };
         module = ./modules/nfs.nix;
+      };
+      hanixApps.portal = {
+        schemaVersion = 1;
+        appId = "hanix.portal";
+        title = "HaNix Portal";
+        description = "Authenticated live view of the HaNix cluster.";
+        upstreamVersion = "0.1.0";
+        flakeRevision = "830a186fcc86794d87ed784fc7c57cc89ae71d59";
+        instanceId = "hanix-portal";
+        contractVersion = 1;
+        systems = [ "x86_64-linux" ];
+        capabilities = { web = true; sso = false; storage = false; vip = true; };
+        module = portal.nixosModules.default;
+        package = portal.packages.x86_64-linux.default;
+        port = 8080;
+        healthPath = "/health";
+        eligibleGroups = [ "slaves" ];
       };
       checks = nixpkgs.lib.genAttrs systems (system:
         let pkgs = import nixpkgs { inherit system; };

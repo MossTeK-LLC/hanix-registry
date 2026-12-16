@@ -16,9 +16,45 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1751274312,
+        "narHash": "sha256-/bVBlRpECLVzjV19t5KMdMFWSwKLtb5RyXdjz3LJT+g=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "50ab793786d9de88ee30ec4e4c24fb4236fc2674",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-24.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "portal": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1797462290,
+        "narHash": "sha256-xg5zs6W4GSCJeq4gGPRV2WsPj/eT7SQprpYb8BtSJuk=",
+        "owner": "MossTeK-LLC",
+        "repo": "hanix-portal",
+        "rev": "830a186fcc86794d87ed784fc7c57cc89ae71d59",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MossTeK-LLC",
+        "repo": "hanix-portal",
+        "rev": "830a186fcc86794d87ed784fc7c57cc89ae71d59",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "portal": "portal"
       }
     }
   },
