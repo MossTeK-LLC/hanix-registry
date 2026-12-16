@@ -58,9 +58,16 @@
         capabilities = { web = true; sso = false; storage = false; vip = true; };
         module = portal.nixosModules.default;
         package = portal.packages.x86_64-linux.default;
+        lifecycle = "systemd";
+        units = [ "hanix-portal.service" ];
+        mainUnit = "hanix-portal.service";
         port = 8080;
         healthPath = "/health";
         eligibleGroups = [ "slaves" ];
+        resources = { cpuShares = 100; memoryBytes = 134217728; };
+        storage = [ ];
+        dependencies = [ ];
+        readiness = "http";
       };
       checks = nixpkgs.lib.genAttrs systems (system:
         let pkgs = import nixpkgs { inherit system; };
