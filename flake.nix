@@ -2,7 +2,7 @@
   description = "Pinned HaNix application registry fixtures";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
-  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/dc1f48961ce1fecae226233fc70969a829f9e948";
+  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/36c1eca";
 
   outputs = { self, nixpkgs, portal, ... }:
     let
