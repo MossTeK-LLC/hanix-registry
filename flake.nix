@@ -51,7 +51,7 @@
         title = "HaNix Portal";
         description = "Authenticated live view of the HaNix cluster.";
         upstreamVersion = "0.1.0";
-        flakeRevision = "dc1f48961ce1fecae226233fc70969a829f9e948";
+        flakeRevision = "6d15d99a20626e4f776a794c953058a4db7199d3";
         instanceId = "hanix-portal";
         contractVersion = 1;
         systems = [ "x86_64-linux" ];
