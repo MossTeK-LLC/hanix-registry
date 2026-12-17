@@ -74,7 +74,7 @@
         in {
           evaluates = pkgs.runCommand "hanix-example-app-evaluates" { } ''
             test "${toString (builtins.length systems)}" = 2
-            test "${toString (builtins.length (builtins.attrNames self.hanixApps))}" = 2
+            test "${toString (builtins.length (builtins.attrNames self.hanixApps))}" = 3
             test "${toString exampleApp.contractVersion}" = 1
             test "${toString (nixpkgs.lib.length (nixpkgs.lib.unique exampleApp.systems))}" = 2
             test -n "${exampleApp.title}"
