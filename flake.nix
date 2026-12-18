@@ -2,7 +2,7 @@
   description = "Pinned HaNix application registry fixtures";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
-  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/6bd4920";
+  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/1b7b7d4";
 
   outputs = { self, nixpkgs, portal, ... }:
     let
@@ -51,7 +51,7 @@
         title = "HaNix Portal";
         description = "Authenticated live view of the HaNix cluster.";
         upstreamVersion = "0.1.0";
-        flakeRevision = "6bd4920";
+        flakeRevision = "1b7b7d4";
         instanceId = "hanix-portal";
         contractVersion = 1;
         systems = [ "x86_64-linux" ];
