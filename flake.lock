@@ -41,12 +41,12 @@
         "narHash": "sha256-aUZdLCF0ohAgYA9oj/evkFBbi2N1nSOYuMkeI4nbad8=",
         "owner": "MossTeK-LLC",
         "repo": "hanix-portal",
-        "rev": "eec97354e3c097bf7292e9db2f24eb54b187833b",
+        "rev": "40264399dc2e091024d6aca839c46d411ae1767a",
         "type": "github"
       },
       "original": {
         "owner": "MossTeK-LLC",
-        "ref": "eec9735",
+        "ref": "4026439",
         "repo": "hanix-portal",
         "type": "github"
       }
