@@ -2,7 +2,7 @@
   description = "Pinned HaNix application registry fixtures";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
-  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/5bfeb37";
+  inputs.portal.url = "github:MossTeK-LLC/hanix-portal/8086707";
 
   outputs = { self, nixpkgs, portal, ... }:
     let
@@ -30,7 +30,19 @@
       nixosModules.nfsProvider = ./modules/nfs.nix;
       nixosModules.postgresql = ./modules/postgresql.nix;
       nixosModules.ingress = ./modules/ingress.nix;
-      nixosModules.portal = portal.nixosModules.default;
+      nixosModules.portal = { pkgs, ... }: {
+        imports = [ portal.nixosModules.default ];
+        services.hanixPortal.package = portal.packages.${pkgs.system}.default;
+        services.hanixPortal.registryApps = builtins.toJSON [ {
+          name = "HaNix Portal";
+          description = "Authenticated live view of the HaNix cluster.";
+          url = "https://hanix.mossmsp.com/health";
+          mode = "embedded";
+          source = "hanix-registry";
+          icon = "network";
+          monitor = true;
+        } ];
+      };
       hanixApps.example = exampleApp;
       hanixApps.nfsProvider = {
         schemaVersion = 1;
